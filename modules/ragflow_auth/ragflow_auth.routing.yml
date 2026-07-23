@@ -1,0 +1,39 @@
+ragflow.auth_login:
+  path: '/ragflow/login'
+  defaults:
+    _controller: '\Drupal\ragflow_auth\Controller\RagflowLoginController::login'
+    _title: 'Log in with RAGFlow'
+  requirements:
+    _access: 'TRUE'
+  options:
+    no_cache: TRUE
+
+ragflow.auth_oauth_callback:
+  path: '/ragflow/oauth/callback'
+  defaults:
+    _controller: '\Drupal\ragflow_auth\Controller\RagflowLoginController::oauthCallback'
+    _title: 'RAGFlow OAuth Callback'
+  requirements:
+    _access: 'TRUE'
+  options:
+    no_cache: TRUE
+
+ragflow.auth_token_refresh:
+  path: '/ragflow/token/refresh'
+  defaults:
+    _controller: '\Drupal\ragflow_auth\Controller\RagflowTokenController::refresh'
+    _title: 'Refresh RAGFlow Token'
+  requirements:
+    _user_is_logged_in: TRUE
+  options:
+    no_cache: TRUE
+
+ragflow.auth_logout:
+  path: '/ragflow/logout'
+  defaults:
+    _controller: '\Drupal\ragflow_auth\Controller\RagflowLoginController::logout'
+    _title: 'Logout from RAGFlow'
+  requirements:
+    _user_is_logged_in: TRUE
+  options:
+    no_cache: TRUE
