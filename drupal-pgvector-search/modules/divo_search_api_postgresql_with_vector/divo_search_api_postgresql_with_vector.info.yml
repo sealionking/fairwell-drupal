@@ -1,0 +1,9 @@
+name: 'Divo Search API PostgreSQL with Vector'
+type: module
+description: 'Standardized Search API Backend for PostgreSQL + pgvector, integrated with Drupal AI ecosystem.'
+package: Divopal
+core_version_requirement: ^10 || ^11
+dependencies:
+  - ai:ai
+  - search_api:search_api
+  - search_api_postgresql:search_api_postgresql
