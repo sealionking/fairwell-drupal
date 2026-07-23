@@ -1,0 +1,13 @@
+name: Node Export JSON+MD
+description: Exports Drupal nodes to static JSON + Markdown files with YAML frontmatter, designed for AI RAG and decoupled frontends. Uses Markdownify as conversion engine.
+package: Custom
+type: module
+core_version_requirement: ^11
+
+dependencies:
+  - drupal:node
+  - drupal:file
+  - markdownify:markdownify
+
+conflicts:
+  - ckeditor5_markdown_editor:ckeditor5_markdown_editor

@@ -1,0 +1,178 @@
+<?php
+
+/**
+ * @file
+ * Primary module hooks for Node Export JSON+MD.
+ *
+ * Provides alter hooks for other modules to customize export output:
+ * - hook_node_export_json_md_metadata_alter(): Alter the metadata array
+ *   before it is serialized to JSON or YAML frontmatter.
+ * - hook_node_export_json_md_markdown_alter(): Alter the Markdown body
+ *   content after conversion by Markdownify.
+ */
+
+use Drupal\Core\Url;
+use Drupal\node\NodeInterface;
+
+function node_export_json_md_requirements($phase): array
+{
+    $requirements = [];
+
+    if ($phase === 'runtime') {
+        $config = \Drupal::config('node_export_json_md.settings');
+        $defaultPrefix = $config->get('default_url_prefix') ?? '';
+        $urlPrefixes = $config->get('url_prefixes') ?? [];
+
+        $bundleInfo = \Drupal::service('entity_type.bundle.info')->getBundleInfo('node');
+        $missingBundles = [];
+
+        foreach ($bundleInfo as $bundleId => $bundle) {
+            if (!isset($urlPrefixes[$bundleId]) || $urlPrefixes[$bundleId] === '') {
+                $missingBundles[] = $bundle['label'] ?? $bundleId;
+            }
+        }
+
+        if (empty($missingBundles)) {
+            $requirements['node_export_json_md_url_prefix'] = [
+                'title' => t('Node Export JSON+MD URL prefix'),
+                'value' => t('All content types have a configured URL prefix'),
+                'severity' => REQUIREMENT_OK,
+            ];
+        } elseif ($defaultPrefix !== '') {
+            $requirements['node_export_json_md_url_prefix'] = [
+                'title' => t('Node Export JSON+MD URL prefix'),
+                'value' => t(
+                    'Using default prefix for: @bundles. <a href=":url">Configure per-type prefixes</a>.',
+                    [
+                        '@bundles' => implode(', ', $missingBundles),
+                        ':url' => Url::fromRoute('node_export_json_md.settings')->toString(),
+                    ]
+                ),
+                'severity' => REQUIREMENT_WARNING,
+                'description' => t('These content types do not have a specific URL prefix and will fall back to the default prefix "@prefix". This may produce incorrect URLs if different content types are served by different domains.', ['@prefix' => $defaultPrefix]),
+            ];
+        } else {
+            $requirements['node_export_json_md_url_prefix'] = [
+                'title' => t('Node Export JSON+MD URL prefix'),
+                'value' => t('No URL prefix configured for: @bundles', ['@bundles' => implode(', ', $missingBundles)]),
+                'severity' => REQUIREMENT_ERROR,
+                'description' => t('No default URL prefix and no per-type prefix is configured. Exported "url" fields will contain internal Drupal URLs (e.g. http://default/...). <a href=":url">Configure URL prefixes</a>.', [
+                    ':url' => Url::fromRoute('node_export_json_md.settings')->toString(),
+                ]),
+            ];
+        }
+
+        if (\Drupal::moduleHandler()->moduleExists('ckeditor5_markdown_editor')) {
+            $requirements['node_export_json_md_ckeditor5_markdown'] = [
+                'title' => t('CKEditor5 Markdown Editor detected — conflicts with Node Export JSON+MD'),
+                'value' => t('ckeditor5_markdown_editor is enabled'),
+                'severity' => REQUIREMENT_ERROR,
+                'description' => t('The CKEditor5 Markdown Editor module outputs Markdown directly from the editor, which prevents Drupal media embed previews from working (e.g. inserting images). Node Export JSON+MD already converts HTML to Markdown via Markdownify during export. <strong>Disable CKEditor5 Markdown Editor</strong> to restore image insertion in CKEditor and let the export pipeline handle Markdown conversion. <a href=":url">Manage modules</a>.', [
+                    ':url' => Url::fromRoute('system.modules_list')->toString(),
+                ]),
+            ];
+        }
+
+        if (!\Drupal::moduleHandler()->moduleExists('markdownify')) {
+            $requirements['node_export_json_md_markdownify'] = [
+                'title' => t('Node Export JSON+MD: Markdownify dependency'),
+                'value' => t('Markdownify module is not enabled'),
+                'severity' => REQUIREMENT_ERROR,
+                'description' => t('The Markdownify module is required as the HTML-to-Markdown conversion engine. <a href=":url">Enable Markdownify</a>.', [
+                    ':url' => Url::fromRoute('system.modules_list')->toString(),
+                ]),
+            ];
+        }
+    }
+
+    return $requirements;
+}
+
+function node_export_json_md_entity_insert(Drupal\Core\Entity\EntityInterface $entity): void
+{
+    if ($entity instanceof NodeInterface && _node_export_json_md_auto_export_enabled()) {
+        \Drupal::queue('node_export_json_md_worker')->createItem(['action' => 'export', 'nid' => $entity->id()]);
+    }
+}
+
+function node_export_json_md_entity_update(Drupal\Core\Entity\EntityInterface $entity): void
+{
+    if ($entity instanceof NodeInterface && _node_export_json_md_auto_export_enabled()) {
+        \Drupal::queue('node_export_json_md_worker')->createItem(['action' => 'export', 'nid' => $entity->id()]);
+    }
+}
+
+function node_export_json_md_entity_delete(Drupal\Core\Entity\EntityInterface $entity): void
+{
+    if ($entity instanceof NodeInterface && _node_export_json_md_auto_export_enabled()) {
+        _node_export_json_md_delete($entity);
+    }
+}
+
+function node_export_json_md_cron(): void
+{
+    $config = \Drupal::config('node_export_json_md.settings');
+    if (!(bool) ($config->get('reconcile_enabled') ?? true)) {
+        return;
+    }
+
+    \Drupal::service('node_export_json_md.reconcile')->enqueueOnce();
+}
+
+function _node_export_json_md_auto_export_enabled(): bool
+{
+    $config = \Drupal::config('node_export_json_md.settings');
+    return (bool) ($config->get('auto_export') ?? true);
+}
+
+function _node_export_json_md_export(NodeInterface $node): void
+{
+    try {
+        \Drupal::service('node_export_json_md.exporter')->exportNode($node);
+    } catch (\Throwable $e) {
+        \Drupal::logger('node_export_json_md')->error(
+            'Export failed for node @nid: @message',
+            ['@nid' => $node->id(), '@message' => $e->getMessage()]
+        );
+    }
+}
+
+function _node_export_json_md_delete(NodeInterface $node): void
+{
+    try {
+        \Drupal::service('node_export_json_md.exporter')->deleteExport($node);
+    } catch (\Throwable $e) {
+        \Drupal::logger('node_export_json_md')->error(
+            'Delete export failed for node @nid: @message',
+            ['@nid' => $node->id(), '@message' => $e->getMessage()]
+        );
+    }
+}
+
+/**
+ * Alter the metadata array before serialization.
+ *
+ * @param array $metadata
+ *   The metadata array that will be serialized to JSON and YAML frontmatter.
+ * @param \Drupal\node\NodeInterface $node
+ *   The node being exported.
+ */
+function hook_node_export_json_md_metadata_alter(array &$metadata, NodeInterface $node): void
+{
+    $metadata['custom_field'] = 'custom_value';
+}
+
+/**
+ * Alter the Markdown body content after conversion.
+ *
+ * @param string $markdown
+ *   The Markdown content produced by Markdownify's conversion pipeline.
+ * @param array $context
+ *   An associative array with:
+ *   - node: The node being exported.
+ *   - metadata: The metadata array (already altered).
+ */
+function hook_node_export_json_md_markdown_alter(string &$markdown, array $context): void
+{
+    $markdown = str_replace('old text', 'new text', $markdown);
+}

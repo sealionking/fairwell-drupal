@@ -1,0 +1,53 @@
+node_export_json_md.settings:
+  path: '/admin/config/content/node-export-json-md'
+  defaults:
+    _form: '\Drupal\node_export_json_md\Form\SettingsForm'
+    _title: 'Node Export JSON+MD Settings'
+  requirements:
+    _permission: 'administer site configuration'
+
+node_export_json_md.export_all:
+  path: '/api/node-export/all'
+  defaults:
+    _controller: '\Drupal\node_export_json_md\Controller\NodeExportApiController::exportAll'
+    _title: 'Node Export All'
+  requirements:
+    _access: 'TRUE'
+  options:
+    _no_path_normalize: TRUE
+  methods: [POST]
+
+node_export_json_md.export_uuid:
+  path: '/api/node-export/{uuid}'
+  defaults:
+    _controller: '\Drupal\node_export_json_md\Controller\NodeExportApiController::exportByUuid'
+    _title: 'Node Export by UUID'
+  requirements:
+    _access: 'TRUE'
+    uuid: '[0-9a-fA-F-]{36}'
+  options:
+    _no_path_normalize: TRUE
+  methods: [POST]
+
+node_export_json_md.health_uuid:
+  path: '/api/node-export/health/{uuid}'
+  defaults:
+    _controller: '\Drupal\node_export_json_md\Controller\NodeExportApiController::healthByUuid'
+    _title: 'Node Export Health by UUID'
+  requirements:
+    _access: 'TRUE'
+    uuid: '[0-9a-fA-F-]{36}'
+  options:
+    _no_path_normalize: TRUE
+  methods: [GET]
+
+node_export_json_md.reconcile:
+  path: '/api/node-export/reconcile'
+  defaults:
+    _controller: '\Drupal\node_export_json_md\Controller\NodeExportApiController::enqueueReconcile'
+    _title: 'Node Export Reconcile'
+  requirements:
+    _access: 'TRUE'
+  options:
+    _no_path_normalize: TRUE
+  methods: [POST]

@@ -1,0 +1,17 @@
+services:
+  divoblog_api.controller:
+    class: Drupal\divoblog_api\Controller\ApiController
+    arguments:
+      - '@entity_type.manager'
+      - '@cache.default'
+      - '@node_export_json_md.exporter'
+      - '@config.factory'
+      - '@file_system'
+  divoblog_api.index_manager:
+    class: Drupal\divoblog_api\Service\IndexManager
+    arguments:
+      - '@entity_type.manager'
+      - '@file_system'
+      - '@logger.factory'
+      - '@config.factory'
+      - '@node_export_json_md.exporter'

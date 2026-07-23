@@ -1,0 +1,12 @@
+auto_export: true
+enabled_bundles: []
+view_mode: full
+path_style: bundle
+extra_fields: []
+primary_category_vocabularies: []
+secondary_category_vocabularies: []
+default_url_prefix: 'https://divolog.wangjueju.cn/'
+url_prefixes: []
+repair_cooldown: 60
+reconcile_enabled: true
+reconcile_batch_size: 100

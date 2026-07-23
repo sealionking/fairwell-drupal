@@ -1,0 +1,15 @@
+name: 'DiVoBlog API'
+description: 'Content delivery API replacing Drupal JSON:API — taxonomy-driven index + Markdown export for front-end consumers.'
+package: DiVoRIF
+type: module
+core_version_requirement: ^11
+
+dependencies:
+  - drupal:node
+  - drupal:taxonomy
+  - drupal:path
+  - drupal:views
+  - node_export_json_md:node_export_json_md
+  - views_data_export:views_data_export
+
+configure: divoblog_api.settings

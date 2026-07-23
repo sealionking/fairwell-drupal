@@ -1,0 +1,111 @@
+# Chinese (Simplified) translation for Node Export JSON+MD.
+msgid ""
+msgstr ""
+"Project-Id-Version: Node Export JSON+MD\n"
+"POT-Creation-Date: 2026-04-24\n"
+"PO-Revision-Date: 2026-04-24\n"
+"Last-Translator: \n"
+"Language-Team: Chinese, Simplified\n"
+"Language: zh-hans\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+msgid "Node Export JSON+MD"
+msgstr "节点导出 JSON+MD"
+
+msgid "Exports Drupal nodes to static JSON + Markdown files with YAML frontmatter, designed for AI RAG and decoupled frontends."
+msgstr "将 Drupal 节点导出为带 YAML 前置元数据的 JSON + Markdown 静态文件，面向 AI RAG 与解耦前端设计。"
+
+msgid "Node Export JSON+MD Settings"
+msgstr "节点导出 JSON+MD 设置"
+
+msgid "Auto-export on save"
+msgstr "保存时自动导出"
+
+msgid "Automatically export nodes to JSON+MD when they are created or updated."
+msgstr "节点创建或更新时自动导出为 JSON+MD 文件。"
+
+msgid "Enabled content types"
+msgstr "启用导出的内容类型"
+
+msgid "Select which content types should be exported. Leave empty to export all types."
+msgstr "选择需要导出的内容类型。留空则导出所有类型。"
+
+msgid "Directory structure"
+msgstr "目录结构"
+
+msgid "How exported files are organized in the storage backend."
+msgstr "导出文件在存储后端中的组织方式。"
+
+msgid "By content type (e.g., article/uuid.md)"
+msgstr "按内容类型（如 article/uuid.md）"
+
+msgid "By date (e.g., 2025/04/uuid.md)"
+msgstr "按日期（如 2025/04/uuid.md）"
+
+msgid "Flat (e.g., uuid.md)"
+msgstr "扁平（如 uuid.md）"
+
+msgid "Body field name"
+msgstr "正文字段名称"
+
+msgid "The machine name of the field to use as the Markdown body. Falls back to \"body\" if not found."
+msgstr "用作 Markdown 正文的字段机器名。如未找到则回退到 \"body\"。"
+
+msgid "Extra fields to include in metadata"
+msgstr "包含在元数据中的额外字段"
+
+msgid "One field machine name per line. These will be included in the JSON metadata and YAML frontmatter under a \"fields\" key."
+msgstr "每行一个字段机器名。这些字段将包含在 JSON 元数据和 YAML 前置元数据的 \"fields\" 键下。"
+
+msgid "Category vocabulary mapping"
+msgstr "分类词汇映射"
+
+msgid "Primary category vocabularies"
+msgstr "一级分类词汇"
+
+msgid "Taxonomy terms from these vocabularies will be exported as \"primary_category\"."
+msgstr "这些词汇表中的分类术语将导出为 \"primary_category\"。"
+
+msgid "Secondary category vocabularies"
+msgstr "二级分类词汇"
+
+msgid "Taxonomy terms from these vocabularies will be exported as \"secondary_category\"."
+msgstr "这些词汇表中的分类术语将导出为 \"secondary_category\"。"
+
+msgid "URL prefix configuration"
+msgstr "URL 前缀配置"
+
+msgid "Configure the URL prefix for each content type. The exported \"url\" field will be built as <code>{prefix}/{path-alias}</code>. Content types without a specific prefix will fall back to the default."
+msgstr "为每种内容类型配置 URL 前缀。导出的 \"url\" 字段将按 <code>{前缀}/{路径别名}</code> 构建。未配置专属前缀的内容类型将使用默认值。"
+
+msgid "Default URL prefix"
+msgstr "默认 URL 前缀"
+
+msgid "The fallback URL prefix used when a content type has no specific prefix configured. Must end with a slash."
+msgstr "当内容类型未配置专属前缀时使用的回退 URL 前缀。必须以斜杠结尾。"
+
+msgid "Per content type URL prefix"
+msgstr "按内容类型配置 URL 前缀"
+
+msgid "Leave empty to use the default prefix."
+msgstr "留空则使用默认前缀。"
+
+msgid "Node Export JSON+MD URL prefix"
+msgstr "节点导出 JSON+MD URL 前缀"
+
+msgid "All content types have a configured URL prefix"
+msgstr "所有内容类型均已配置 URL 前缀"
+
+msgid "Using default prefix for: @bundles. <a href=\":url\">Configure per-type prefixes</a>."
+msgstr "以下类型使用默认前缀：@bundles。<a href=\":url\">配置按类型前缀</a>。"
+
+msgid "These content types do not have a specific URL prefix and will fall back to the default prefix \"@prefix\". This may produce incorrect URLs if different content types are served by different domains."
+msgstr "这些内容类型未配置专属 URL 前缀，将回退到默认前缀 \"@prefix\"。如果不同内容类型由不同域名提供，可能会产生错误的 URL。"
+
+msgid "No URL prefix configured for: @bundles"
+msgstr "未配置 URL 前缀：@bundles"
+
+msgid "No default URL prefix and no per-type prefix is configured. Exported \"url\" fields will contain internal Drupal URLs (e.g. http://default/...). <a href=\":url\">Configure URL prefixes</a>."
+msgstr "未配置默认 URL 前缀和按类型前缀。导出的 \"url\" 字段将包含 Drupal 内部 URL（如 http://default/...）。<a href=\":url\">配置 URL 前缀</a>。"

@@ -1,0 +1,38 @@
+services:
+  node_export_json_md.storage.local:
+    class: Drupal\node_export_json_md\Service\LocalStorageBackend
+    arguments:
+      - '@file_system'
+      - '@logger.factory'
+      - 'public://node_export'
+
+  node_export_json_md.exporter:
+    class: Drupal\node_export_json_md\Service\NodeExporter
+    arguments:
+      - '@node_export_json_md.storage.local'
+      - '@config.factory'
+      - '@entity_type.manager'
+      - '@logger.factory'
+      - '@markdownify.entity_converter'
+      - '@module_handler'
+
+  node_export_json_md.repair:
+    class: Drupal\node_export_json_md\Service\NodeExportRepairService
+    arguments:
+      - '@entity_type.manager'
+      - '@node_export_json_md.storage.local'
+      - '@node_export_json_md.exporter'
+      - '@config.factory'
+      - '@lock.persistent'
+      - '@keyvalue'
+      - '@datetime.time'
+
+  node_export_json_md.reconcile:
+    class: Drupal\node_export_json_md\Service\NodeExportReconcileService
+    arguments:
+      - '@entity_type.manager'
+      - '@node_export_json_md.storage.local'
+      - '@config.factory'
+      - '@queue'
+      - '@keyvalue'
+      - '@datetime.time'

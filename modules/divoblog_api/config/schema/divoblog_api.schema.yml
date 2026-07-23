@@ -1,0 +1,25 @@
+divoblog_api.settings:
+  type: config_object
+  label: 'DiVoBlog API settings'
+  mapping:
+    enabled_bundles:
+      type: sequence
+      label: 'Enabled content type bundles'
+      sequence:
+        type: mapping
+        mapping:
+          bundle:
+            type: string
+            label: 'Content type machine name'
+          vocabulary:
+            type: string
+            label: 'Taxonomy vocabulary for category index'
+          category_field:
+            type: string
+            label: 'Entity reference field name for category terms'
+    default_vocabulary:
+      type: string
+      label: 'Default taxonomy vocabulary for category index'
+    default_category_field:
+      type: string
+      label: 'Default entity reference field name for category terms'
