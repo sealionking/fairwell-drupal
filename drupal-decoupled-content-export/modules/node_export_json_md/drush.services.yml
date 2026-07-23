@@ -1,0 +1,6 @@
+services:
+  node_export_json_md.drush_commands:
+    class: Drupal\node_export_json_md\Drush\Commands\NodeExportCommands
+    arguments: ['@node_export_json_md.exporter']
+    tags:
+      - { name: drush.command }

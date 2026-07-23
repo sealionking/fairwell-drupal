@@ -1,0 +1,7 @@
+enabled_bundles:
+  divolog:
+    bundle: divolog
+    vocabulary: category
+    category_field: field_divolog_category
+default_vocabulary: category
+default_category_field: ''

@@ -1,0 +1,50 @@
+node_export_json_md.settings:
+  type: config_object
+  label: 'Node Export JSON+MD settings'
+  mapping:
+    auto_export:
+      type: boolean
+      label: 'Auto-export on save'
+    enabled_bundles:
+      type: sequence
+      label: 'Enabled content types'
+      sequence:
+        type: string
+    view_mode:
+      type: string
+      label: 'View mode for Markdown conversion'
+    path_style:
+      type: string
+      label: 'Directory structure style'
+    extra_fields:
+      type: sequence
+      label: 'Extra fields to include in metadata'
+      sequence:
+        type: string
+    primary_category_vocabularies:
+      type: sequence
+      label: 'Primary category vocabularies'
+      sequence:
+        type: string
+    secondary_category_vocabularies:
+      type: sequence
+      label: 'Secondary category vocabularies'
+      sequence:
+        type: string
+    default_url_prefix:
+      type: string
+      label: 'Default URL prefix'
+    url_prefixes:
+      type: sequence
+      label: 'Per content type URL prefixes'
+      sequence:
+        type: string
+    repair_cooldown:
+      type: integer
+      label: 'Repair cooldown (seconds)'
+    reconcile_enabled:
+      type: boolean
+      label: 'Enable reconcile self-healing'
+    reconcile_batch_size:
+      type: integer
+      label: 'Reconcile batch size'

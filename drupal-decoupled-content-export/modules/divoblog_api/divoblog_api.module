@@ -1,0 +1,191 @@
+<?php
+
+/**
+ * @file
+ * Hook implementations for DiVoBlog API module.
+ */
+
+use Drupal\Core\Entity\EntityInterface;
+use Drupal\Core\Form\FormStateInterface;
+use Drupal\node\NodeInterface;
+use Drupal\taxonomy\TermInterface;
+
+function divoblog_api_entity_insert(EntityInterface $entity): void
+{
+    divoblog_api_on_entity_change($entity);
+}
+
+function divoblog_api_entity_update(EntityInterface $entity): void
+{
+    divoblog_api_on_entity_change($entity);
+}
+
+function divoblog_api_entity_delete(EntityInterface $entity): void
+{
+    divoblog_api_on_entity_change($entity);
+}
+
+function divoblog_api_on_entity_change(EntityInterface $entity): void
+{
+    $enabledBundles = \Drupal::config('divoblog_api.settings')->get('enabled_bundles') ?? [];
+
+    if ($entity instanceof NodeInterface && isset($enabledBundles[$entity->bundle()])) {
+        $tags = ['divoblog_api', 'node_list:' . $entity->bundle()];
+        \Drupal\Core\Cache\Cache::invalidateTags($tags);
+        \Drupal::service('divoblog_api.index_manager')->onNodeChange($entity);
+    }
+
+    if ($entity instanceof TermInterface) {
+        $vocabulary = $entity->bundle();
+        $invalidate = false;
+        foreach ($enabledBundles as $bundle => $bundleConfig) {
+            $bundleVocab = $bundleConfig['vocabulary'] ?? '';
+            if ($bundleVocab === '' || $bundleVocab === $vocabulary) {
+                $invalidate = true;
+                break;
+            }
+        }
+
+        $defaultVocab = \Drupal::config('divoblog_api.settings')->get('default_vocabulary') ?? '';
+        if ($vocabulary === $defaultVocab) {
+            $invalidate = true;
+        }
+
+        if ($invalidate) {
+            $tags = ['divoblog_api'];
+            foreach ($enabledBundles as $bundle => $bundleConfig) {
+                $tags[] = 'node_list:' . $bundle;
+            }
+            \Drupal\Core\Cache\Cache::invalidateTags($tags);
+            \Drupal::service('divoblog_api.index_manager')->onCategoryChange($vocabulary);
+        }
+    }
+}
+
+function divoblog_api_form_alter(array &$form, FormStateInterface $form_state, string $form_id): void
+{
+    if (!str_starts_with($form_id, 'node_') || !str_ends_with($form_id, '_edit_form')) {
+        return;
+    }
+
+    $node = $form_state->getFormObject()?->getEntity();
+    if (!$node instanceof NodeInterface || $node->isNew()) {
+        return;
+    }
+
+    $enabledBundles = \Drupal::config('divoblog_api.settings')->get('enabled_bundles') ?? [];
+    if (!isset($enabledBundles[$node->bundle()])) {
+        return;
+    }
+
+    $nid = $node->id();
+
+    $form['divoblog_api_export'] = [
+        '#type' => 'details',
+        '#title' => t('Export'),
+        '#open' => false,
+        '#weight' => 99,
+        '#group' => 'advanced',
+    ];
+
+    $form['divoblog_api_export']['actions'] = [
+        '#type' => 'container',
+        '#attributes' => ['class' => ['export-actions']],
+    ];
+
+    $formats = [
+        'md' => t('Download Markdown (.md)'),
+    ];
+
+    $form['divoblog_api_export']['actions']['links'] = [
+        '#type' => 'inline_template',
+        '#template' => '<div class="export-links" style="display:flex;gap:12px;flex-wrap:wrap">{% for format, label in formats %}<a href="{{ path(\'divoblog_api.export\', {\'nid\': nid, \'format\': format}) }}" class="button" target="_blank" rel="noopener">{{ label }}</a>{% endfor %}</div>',
+        '#context' => [
+            'nid' => $nid,
+            'formats' => $formats,
+        ],
+    ];
+}
+
+function divoblog_api_views_data_export_row_alter(array &$row, \Drupal\views\ResultRow $result, \Drupal\views\ViewExecutable $view): void
+{
+    if (!in_array($view->storage->id(), ['divoblog_api_taxonomy_index', 'divoblog_api_categories'], true)) {
+        return;
+    }
+
+    static $nodeCache = [];
+    static $termCache = [];
+
+    if ($view->storage->id() === 'divoblog_api_taxonomy_index') {
+        $nid = (int) ((string) ($row['nid'] ?? 0));
+        if ($nid === 0) {
+            return;
+        }
+
+        if (!isset($nodeCache[$nid])) {
+            $node = \Drupal::entityTypeManager()->getStorage('node')->load($nid);
+            if ($node instanceof NodeInterface) {
+                $exporter = \Drupal::service('node_export_json_md.exporter');
+                $nodeCache[$nid] = [
+                    'uuid' => $node->uuid(),
+                    'slug' => $exporter->buildSlug($node),
+                    'url' => $exporter->buildNodeUrl($node),
+                    'type' => $node->bundle(),
+                    'author' => $node->getOwner()?->getDisplayName() ?? '',
+                ];
+            } else {
+                $nodeCache[$nid] = null;
+            }
+        }
+
+        $extra = $nodeCache[$nid];
+        if ($extra !== null) {
+            unset($row['nid']);
+            $row = array_merge($extra, $row);
+        }
+
+        if (isset($row['created'])) {
+            $row['created'] = trim(strip_tags((string) $row['created']));
+        }
+    }
+
+    if ($view->storage->id() === 'divoblog_api_categories') {
+        $tid = (int) ((string) ($row['tid'] ?? 0));
+        if ($tid === 0) {
+            return;
+        }
+
+        if (!isset($termCache[$tid])) {
+            $term = \Drupal::entityTypeManager()->getStorage('taxonomy_term')->load($tid);
+            if ($term instanceof TermInterface) {
+                $slug = \Drupal::service('pathauto.alias_cleaner')->cleanString($term->label());
+                if ($slug === '') {
+                    $slug = 'term-' . $tid;
+                }
+                $termCache[$tid] = [
+                    'slug' => $slug,
+                ];
+            } else {
+                $termCache[$tid] = null;
+            }
+        }
+
+        $extra = $termCache[$tid];
+        if ($extra !== null) {
+            $row = array_merge($row, $extra);
+        }
+    }
+}
+
+function divoblog_api_views_pre_execute(\Drupal\views\ViewExecutable $view): void
+{
+    if ($view->storage->id() === 'divoblog_api_taxonomy_index' && $view->current_display === 'data_export_1') {
+        $nids = [];
+        foreach ($view->result as $row) {
+            $nids[] = (int) $row->nid;
+        }
+        if (!empty($nids)) {
+            \Drupal::entityTypeManager()->getStorage('node')->loadMultiple($nids);
+        }
+    }
+}

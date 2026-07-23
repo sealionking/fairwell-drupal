@@ -1,0 +1,58 @@
+divoblog_api.settings:
+  path: '/admin/config/content/divoblog-api'
+  defaults:
+    _form: '\Drupal\divoblog_api\Form\SettingsForm'
+    _title: 'DiVoBlog API Settings'
+  requirements:
+    _permission: 'administer site configuration'
+
+divoblog_api.index:
+  path: '/api/divoblog/index'
+  defaults:
+    _controller: 'divoblog_api.controller:index'
+    _title: 'DiVoBlog Index'
+  requirements:
+    _permission: 'access content'
+  methods: [GET]
+
+divoblog_api.bundle_index:
+  path: '/api/divoblog/{bundle}/index'
+  defaults:
+    _controller: 'divoblog_api.controller:bundleIndex'
+    _title: 'Bundle Index'
+  requirements:
+    _permission: 'access content'
+    bundle: '[a-z_]+'
+  methods: [GET]
+
+divoblog_api.categories:
+  path: '/api/divoblog/{bundle}/categories.json'
+  defaults:
+    _controller: 'divoblog_api.controller:categories'
+    _title: 'Categories'
+  requirements:
+    _permission: 'access content'
+    bundle: '[a-z_]+'
+  methods: [GET]
+
+divoblog_api.term_index:
+  path: '/api/divoblog/{bundle}/taxonomy/{tid}/index.json'
+  defaults:
+    _controller: 'divoblog_api.controller:termIndex'
+    _title: 'Term Index'
+  requirements:
+    _permission: 'access content'
+    bundle: '[a-z_]+'
+    tid: '\d+'
+  methods: [GET]
+
+divoblog_api.export:
+  path: '/api/divoblog/node/{nid}/export/{format}'
+  defaults:
+    _controller: 'divoblog_api.controller:export'
+    _title: 'Export'
+  requirements:
+    _permission: 'access content'
+    nid: '\d+'
+    format: 'md'
+  methods: [GET]
