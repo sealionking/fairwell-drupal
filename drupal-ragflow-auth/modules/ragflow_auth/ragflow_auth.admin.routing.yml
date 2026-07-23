@@ -1,0 +1,40 @@
+ragflow_admin.users:
+  path: '/admin/config/ragflow/users'
+  defaults:
+    _controller: '\Drupal\ragflow_auth\Controller\RagflowAdminController::userManagement'
+    _title: 'RAGFlow User Management'
+  requirements:
+    _permission: 'administer ragflow'
+
+ragflow_admin.sync_user:
+  path: '/admin/config/ragflow/users/sync/{uid}'
+  defaults:
+    _controller: '\Drupal\ragflow_auth\Controller\RagflowAdminController::syncUser'
+    _title: 'Sync User to RAGFlow'
+  requirements:
+    _permission: 'administer ragflow'
+    uid: '\d+'
+
+ragflow_admin.sync_all:
+  path: '/admin/config/ragflow/users/sync-all'
+  defaults:
+    _controller: '\Drupal\ragflow_auth\Controller\RagflowAdminController::syncAllUsers'
+    _title: 'Sync All Users to RAGFlow'
+  requirements:
+    _permission: 'administer ragflow'
+
+ragflow_admin.settings:
+  path: '/admin/config/ragflow/settings'
+  defaults:
+    _controller: '\Drupal\ragflow_auth\Controller\RagflowSettingsController::settingsForm'
+    _title: 'RAGFlow Settings'
+  requirements:
+    _permission: 'administer ragflow'
+
+ragflow_admin.status:
+  path: '/admin/config/ragflow/status'
+  defaults:
+    _controller: '\Drupal\ragflow_auth\Controller\RagflowStatusController::status'
+    _title: 'RAGFlow Status'
+  requirements:
+    _permission: 'administer ragflow'

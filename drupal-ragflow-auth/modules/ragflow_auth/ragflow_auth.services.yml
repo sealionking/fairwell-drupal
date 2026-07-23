@@ -1,0 +1,15 @@
+services:
+  authentication.ragflow:
+    class: Drupal\ragflow_auth\Authentication\Provider\RagflowAuth
+    arguments: ['@http_client', '@externalauth.authmap', '@config.factory']
+    tags:
+      - { name: authentication_provider, provider_id: ragflow, priority: 100 }
+
+  ragflow_auth.client:
+    class: Drupal\ragflow_auth\RagflowClient
+    arguments: ['@http_client', '@config.factory']
+
+  ragflow_auth.login_redirect:
+    class: Drupal\ragflow_auth\Routing\RagflowLoginRouteSubscriber
+    tags:
+      - { name: event_subscriber }

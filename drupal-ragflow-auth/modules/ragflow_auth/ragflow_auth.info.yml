@@ -1,0 +1,16 @@
+name: RAGFlow Auth
+description: Provides RAGFlow-based authentication for Drupal. Includes user provisioning, access control, and admin management.
+package: Custom
+core_version_requirement: ^10 || ^11
+type: module
+dependencies:
+  - externalauth
+  - user
+
+permissions:
+  - 'administer ragflow'
+  - 'access ragflow resources'
+  - 'create ragflow knowledge base'
+  - 'create ragflow conversation'
+
+configure: ragflow_admin.settings
