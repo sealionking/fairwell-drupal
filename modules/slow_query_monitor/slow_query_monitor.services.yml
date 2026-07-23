@@ -1,0 +1,5 @@
+services:
+  slow_query_monitor.subscriber:
+    class: Drupal\slow_query_monitor\EventSubscriber\QueryMonitorSubscriber
+    tags:
+      - { name: event_subscriber }

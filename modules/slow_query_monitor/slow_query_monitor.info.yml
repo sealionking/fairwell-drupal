@@ -1,0 +1,5 @@
+name: 'Slow Query Monitor'
+type: module
+description: '监控 SQL 慢查询并记录到 Watchdog.'
+core_version_requirement: ^10 || ^11
+package: Custom
