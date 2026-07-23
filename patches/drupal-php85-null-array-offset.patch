@@ -1,0 +1,37 @@
+--- a/core/lib/Drupal/Core/Entity/ContentEntityBase.php
++++ b/core/lib/Drupal/Core/Entity/ContentEntityBase.php
+@@ -619,7 +619,7 @@ abstract class ContentEntityBase extends
+    *   The translated field.
+    */
+   protected function getTranslatedField($name, $langcode) {
+-    if ($this->translations[$this->activeLangcode]['status'] == static::TRANSLATION_REMOVED) {
++    if (!isset($this->translations[$this->activeLangcode]) || $this->translations[$this->activeLangcode]['status'] == static::TRANSLATION_REMOVED) {
+       throw new \InvalidArgumentException("The entity object refers to a removed translation ({$this->activeLangcode}) and cannot be manipulated.");
+     }
+     // Populate $this->fields to speed-up further look-ups and to keep track of
+@@ -981,14 +981,14 @@ abstract class ContentEntityBase extends
+     if ($langcode == $this->defaultLangcode) {
+       $langcode = LanguageInterface::LANGCODE_DEFAULT;
+     }
+-    return !empty($this->translations[$langcode]['status']);
++    return isset($this->translations[$langcode]) && !empty($this->translations[$langcode]['status']);
+   }
+ 
+   /**
+    * {@inheritdoc}
+    */
+   public function isNewTranslation() {
+-    return $this->translations[$this->activeLangcode]['status'] == static::TRANSLATION_CREATED;
++    return isset($this->translations[$this->activeLangcode]) && $this->translations[$this->activeLangcode]['status'] == static::TRANSLATION_CREATED;
+   }
+ 
+   /**
+@@ -1207,7 +1207,7 @@ abstract class ContentEntityBase extends
+    * {@inheritdoc}
+    */
+   public function createDuplicate() {
+-    if ($this->translations[$this->activeLangcode]['status'] == static::TRANSLATION_REMOVED) {
++    if (!isset($this->translations[$this->activeLangcode]) || $this->translations[$this->activeLangcode]['status'] == static::TRANSLATION_REMOVED) {
+       throw new \InvalidArgumentException("The entity object refers to a removed translation ({$this->activeLangcode}) and cannot be manipulated.");
+     }
+ 

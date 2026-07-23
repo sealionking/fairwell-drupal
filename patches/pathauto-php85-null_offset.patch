@@ -1,0 +1,26 @@
+--- a/web/modules/contrib/pathauto/src/PathautoGenerator.php
++++ b/web/modules/contrib/pathauto/src/PathautoGenerator.php
+@@ -315,16 +315,17 @@ class PathautoGenerator implements PathautoGeneratorInterface {
+    */
+   public function getPatternByEntity(EntityInterface $entity) {
+     $langcode = $entity->language()->getId();
+-    if (!isset($this->patterns[$entity->getEntityTypeId()][$entity->id()][$langcode])) {
++    $entity_id = $entity->id() ?? '';
++    if (!isset($this->patterns[$entity->getEntityTypeId()][$entity_id][$langcode])) {
+       foreach ($this->getPatternByEntityType($entity->getEntityTypeId()) as $pattern) {
+         if ($pattern->applies($entity)) {
+-          $this->patterns[$entity->getEntityTypeId()][$entity->id()][$langcode] = $pattern;
++          $this->patterns[$entity->getEntityTypeId()][$entity_id][$langcode] = $pattern;
+           break;
+         }
+       }
+       // If still not set.
+-      if (!isset($this->patterns[$entity->getEntityTypeId()][$entity->id()][$langcode])) {
+-        $this->patterns[$entity->getEntityTypeId()][$entity->id()][$langcode] = NULL;
++      if (!isset($this->patterns[$entity->getEntityTypeId()][$entity_id][$langcode])) {
++        $this->patterns[$entity->getEntityTypeId()][$entity_id][$langcode] = NULL;
+       }
+     }
+-    return $this->patterns[$entity->getEntityTypeId()][$entity->id()][$langcode];
++    return $this->patterns[$entity->getEntityTypeId()][$entity_id][$langcode];
+   }
