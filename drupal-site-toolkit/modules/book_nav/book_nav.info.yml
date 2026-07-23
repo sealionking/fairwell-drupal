@@ -1,0 +1,9 @@
+name: 'Custom Book Navigation'
+type: module
+description: 'Provides a Book navigation block for Book nodes.'
+core_version_requirement: '^11'
+package: 'Custom'
+dependencies:
+  - book
+  - layout_builder
+

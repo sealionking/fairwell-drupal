@@ -1,0 +1,6 @@
+name: 'Divo Module Guard'
+type: module
+description: 'Prevents uninstalling protected modules via UI/Drush by providing uninstall validators.'
+core_version_requirement: ^10 || ^11
+package: Divopal
+

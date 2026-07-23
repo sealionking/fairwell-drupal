@@ -1,0 +1,45 @@
+<?php
+
+use Drupal\Core\StringTranslation\StringTranslationTrait;
+
+/**
+ * @file
+ * Guard uninstall of protected modules.
+ */
+
+/**
+ * Implements hook_module_uninstall_validator().
+ */
+function divo_module_guard_module_uninstall_validator($module) {
+  $protected = [
+    'jsonapi',
+    'simple_oauth',
+    'simple_oauth_password_grant',
+    'consumers',
+    'key',
+    'ai',
+  ];
+  $env = getenv('DIVO_PROTECTED_MODULES');
+  if (!empty($env)) {
+    $csv = array_filter(array_map('trim', explode(',', $env)));
+    if ($csv) {
+      $protected = $csv;
+    }
+  }
+  $reasons = [];
+  if (in_array($module, $protected, true)) {
+    $reasons[] = t('Module "@module" is protected by site policy and cannot be uninstalled.', ['@module' => $module]);
+  }
+  return $reasons;
+}
+
+/**
+ * Implements hook_form_FORM_ID_alter() for modules uninstall page.
+ */
+function divo_module_guard_form_system_modules_uninstall_alter(array &$form, \Drupal\Core\Form\FormStateInterface $form_state, $form_id) {
+  $form['divo_uninstall_notice'] = [
+    '#type' => 'markup',
+    '#markup' => '<h2 style="color:#d00;font-weight:700;">These modules are protected by site policy. Contact a site administrator before uninstalling.</h2>',
+    '#weight' => -100,
+  ];
+}
