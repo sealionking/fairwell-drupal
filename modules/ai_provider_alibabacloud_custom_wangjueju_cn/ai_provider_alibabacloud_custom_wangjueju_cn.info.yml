@@ -1,0 +1,14 @@
+name: Alibaba Cloud Custom Provider
+description: Provides integration with Alibaba Cloud Custom (Qwen models) for the AI module.
+package: AI Providers
+type: module
+core_version_requirement: ^10.3 || ^11
+configure: ai_provider_alibabacloud_custom_wangjueju_cn.settings_form
+dependencies:
+  - ai:ai
+  - key:key
+
+# Information added by Drupal.org packaging script on 2025-09-09
+version: '1.0.0-alpha1'
+project: 'ai_provider_alibabacloud_custom_wangjueju_cn'
+datestamp: 1757419063

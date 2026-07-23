@@ -1,0 +1,120 @@
+chat:
+  input:
+    description: 'Input messages for the chat model.'
+    type: 'array'
+    default:
+      - { role: "system", content: "You are a helpful assistant." }
+      - { role: "user", content: "Hello!" }
+    required: true
+  authentication:
+    description: 'Alibaba Cloud Model Studio API Key.'
+    type: 'string'
+    default: ''
+    required: true
+  configuration:
+    max_tokens:
+      label: 'Max Tokens'
+      description: 'Maximum number of tokens to generate.'
+      type: 'integer'
+      default: 2000
+      required: false
+      constraints:
+        min: 1
+        max: 32768
+    temperature:
+      label: 'Temperature'
+      description: 'Sampling temperature between 0 and 2.'
+      type: 'float'
+      default: 0.7
+      required: false
+      constraints:
+        min: 0
+        max: 2
+        step: 0.1
+    top_p:
+      label: 'Top P'
+      description: 'Nucleus sampling probability.'
+      type: 'float'
+      default: 1.0
+      required: false
+      constraints:
+        min: 0
+        max: 1
+        step: 0.1
+    presence_penalty:
+      label: 'Presence Penalty'
+      description: 'Presence penalty for OpenAI-compatible mode (-2 to 2).'
+      type: 'float'
+      default: 0.0
+      required: false
+      constraints:
+        min: -2
+        max: 2
+        step: 0.1
+    frequency_penalty:
+      label: 'Frequency Penalty'
+      description: 'Frequency penalty for OpenAI-compatible mode (-2 to 2).'
+      type: 'float'
+      default: 0.0
+      required: false
+      constraints:
+        min: -2
+        max: 2
+        step: 0.1
+    repetition_penalty:
+      label: 'Repetition Penalty'
+      description: 'Repetition penalty for DashScope native mode (0.1 to 2).'
+      type: 'float'
+      default: 1.0
+      required: false
+      constraints:
+        min: 0.1
+        max: 2
+        step: 0.1
+    enable_thinking:
+      label: 'Enable Thinking'
+      description: 'Enable Qwen3 thinking mode (native mode only).'
+      type: 'boolean'
+      default: false
+      required: false
+    thinking_budget:
+      label: 'Thinking Budget'
+      description: 'Maximum thinking tokens when thinking enabled (native mode only).'
+      type: 'integer'
+      default: 0
+      required: false
+      constraints:
+        min: 0
+        max: 10000
+    stream:
+      label: 'Stream'
+      description: 'Enable streaming responses.'
+      type: 'boolean'
+      default: false
+      required: false
+    incremental_output:
+      label: 'Incremental Output'
+      description: 'Enable incremental output in native streaming mode.'
+      type: 'boolean'
+      default: false
+      required: false
+embeddings:
+  input:
+    description: 'Text to generate embeddings for.'
+    type: 'string'
+    default: 'Sample text for embedding.'
+    required: true
+  authentication:
+    description: 'Alibaba Cloud Model Studio API Key.'
+    type: 'string'
+    default: ''
+    required: true
+  configuration:
+    dimension:
+      label: 'Vector Dimension'
+      description: 'Output vector dimension (model-specific).'
+      type: 'integer'
+      default: 1024
+      required: false
+      constraints:
+        options: [256, 512, 768, 1024, 1536, 2048]

@@ -1,0 +1,28 @@
+<?php
+
+/**
+ * @file
+ * Primary module hooks for SiliconFlow Custom module.
+ */
+
+use Drupal\Core\StringTranslation\TranslatableMarkup;
+
+/**
+ * Implements hook_ai_operation_types_alter().
+ */
+function siliconflow_custom_wangjueju_cn_ai_operation_types_alter(array &$operation_types) {
+  if (!isset($operation_types['rerank'])) {
+    $operation_types['rerank'] = [
+      'id' => 'rerank',
+      'label' => new TranslatableMarkup('Rerank'),
+      'actual_type' => 'rerank',
+    ];
+  }
+  if (!isset($operation_types['text_to_video'])) {
+    $operation_types['text_to_video'] = [
+      'id' => 'text_to_video',
+      'label' => new TranslatableMarkup('Text To Video'),
+      'actual_type' => 'text_to_video',
+    ];
+  }
+}

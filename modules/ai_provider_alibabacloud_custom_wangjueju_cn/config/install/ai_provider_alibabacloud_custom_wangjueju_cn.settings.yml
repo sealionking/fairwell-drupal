@@ -1,0 +1,6 @@
+key_id: ''
+api_mode: 'compatible'
+region: 'intl'
+enable_streaming: false
+timeout: 60
+include_usage_in_stream: false

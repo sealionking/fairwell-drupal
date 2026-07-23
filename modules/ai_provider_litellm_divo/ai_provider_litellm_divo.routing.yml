@@ -1,0 +1,7 @@
+ai_provider_litellm_divo.settings_form:
+  path: '/admin/config/ai/providers/ai_provider_litellm_divo'
+  defaults:
+    _form: '\Drupal\ai_provider_litellm_divo\Form\LiteLlmAiConfigForm'
+    _title: 'Setup LiteLLM Authentication'
+  requirements:
+    _permission: 'administer ai providers'

@@ -1,0 +1,15 @@
+siliconflow_custom_wangjueju_cn.config_form:
+  path: '/admin/config/ai/providers/siliconflow_custom_wangjueju_cn'
+  defaults:
+    _form: '\Drupal\siliconflow_custom_wangjueju_cn\Form\ConfigForm'
+    _title: 'SiliconFlow Custom Provider Settings'
+  requirements:
+    _permission: 'administer site configuration'
+
+siliconflow_custom_wangjueju_cn.autocomplete.models:
+  path: '/admin/ai/siliconflow_custom/autocomplete/models'
+  defaults:
+    _controller: '\Drupal\siliconflow_custom_wangjueju_cn\Controller\SiliconflowCustomAutocomplete::models'
+    _format: json
+  requirements:
+    _permission: 'administer site configuration'

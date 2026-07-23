@@ -1,0 +1,12 @@
+administer tts_backend settings:
+  title: 'Administer TTS Backend settings'
+  description: 'Configure API providers and defaults for TTS.'
+  restrict access: true
+
+generate tts_backend audio:
+  title: 'Generate TTS audio'
+  description: 'Allows entities or API users to trigger audio generation.'
+
+access tts_backend audio:
+  title: 'Access TTS audio'
+  description: 'Allows viewing/downloading generated MP3 files.'

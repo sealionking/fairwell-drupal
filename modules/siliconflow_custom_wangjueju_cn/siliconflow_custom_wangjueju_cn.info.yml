@@ -1,0 +1,10 @@
+name: 'SiliconFlow Custom Provider'
+description: 'Custom SiliconFlow provider with Speech-to-Text and Text-to-Speech support.'
+package: AI Providers
+type: module
+core_version_requirement: ^10.2 | ^11
+configure: siliconflow_custom_wangjueju_cn.config_form
+
+dependencies:
+  - ai:ai
+  - key:key

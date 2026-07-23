@@ -1,0 +1,22 @@
+ai_provider_alibabacloud_custom_wangjueju_cn.settings:
+  type: config_object
+  label: 'Alibaba Cloud Custom Provider Settings'
+  mapping:
+    key_id:
+      type: string
+      label: 'Key entity ID for API key'
+    api_mode:
+      type: string
+      label: 'API mode (compatible or native)'
+    region:
+      type: string
+      label: 'Region (intl or cn)'
+    enable_streaming:
+      type: boolean
+      label: 'Enable streaming responses'
+    timeout:
+      type: integer
+      label: 'Request timeout in seconds'
+    include_usage_in_stream:
+      type: boolean
+      label: 'Include usage info in streaming responses'

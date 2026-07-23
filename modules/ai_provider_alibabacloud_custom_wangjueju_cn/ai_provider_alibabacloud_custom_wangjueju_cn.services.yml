@@ -1,0 +1,4 @@
+services:
+  ai_provider_alibabacloud_custom_wangjueju_cn.helper:
+    class: \Drupal\ai_provider_alibabacloud_custom_wangjueju_cn\AlibabacloudCustomWangjuejuCnHelper
+    arguments: ['@messenger', '@http_client', '@logger.factory']

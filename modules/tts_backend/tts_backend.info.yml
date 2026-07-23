@@ -1,0 +1,7 @@
+name: 'TTS Backend (Custom)'
+type: module
+description: 'A pure backend service for Text-to-Speech generation, optimized for Decoupled architecture.'
+package: AI
+core_version_requirement: ^10 || ^11
+dependencies:
+  - ai:ai
