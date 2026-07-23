@@ -1,0 +1,4 @@
+services:
+  siliconflow_custom_wangjueju_cn.api:
+    class: Drupal\siliconflow_custom_wangjueju_cn\SiliconflowApi
+    arguments: ['@http_client']

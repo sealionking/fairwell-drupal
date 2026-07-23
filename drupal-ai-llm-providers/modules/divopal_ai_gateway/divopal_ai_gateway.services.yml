@@ -1,0 +1,5 @@
+services:
+  divopal_ai_gateway.middleware:
+    class: Drupal\divopal_ai_gateway\HttpMiddleware\AiGatewayMiddleware
+    tags:
+      - { name: http_client_middleware }

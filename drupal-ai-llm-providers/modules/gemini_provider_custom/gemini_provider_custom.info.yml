@@ -1,0 +1,8 @@
+name: 'Gemini Provider Custom'
+type: module
+description: 'Custom Gemini Provider supporting v1beta endpoint and latest models.'
+package: AI
+core_version_requirement: ^10 || ^11
+dependencies:
+  - ai:ai
+  - gemini_provider:gemini_provider

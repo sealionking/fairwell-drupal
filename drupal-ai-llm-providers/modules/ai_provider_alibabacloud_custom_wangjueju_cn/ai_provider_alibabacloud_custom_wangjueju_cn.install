@@ -1,0 +1,71 @@
+<?php
+
+/**
+ * @file
+ * Install, update and uninstall functions for Alibaba Cloud AI Provider.
+ */
+
+use Drupal\Core\Url;
+
+/**
+ * Implements hook_requirements().
+ */
+function ai_provider_alibabacloud_custom_wangjueju_cn_requirements($phase) {
+  $requirements = [];
+
+  if ($phase === 'runtime') {
+    $config = \Drupal::config('ai_provider_alibabacloud_custom_wangjueju_cn.settings');
+    $key_id = $config->get('key_id');
+
+    $requirements['ai_provider_alibabacloud_custom_wangjueju_cn'] = [
+      'title' => t('Alibaba Cloud Custom Provider'),
+      'severity' => REQUIREMENT_OK,
+      'value' => t('Configured'),
+    ];
+
+    if (empty($key_id)) {
+      $requirements['ai_provider_alibabacloud_custom_wangjueju_cn']['severity'] = REQUIREMENT_WARNING;
+      $requirements['ai_provider_alibabacloud_custom_wangjueju_cn']['value'] = t('Not configured');
+      $requirements['ai_provider_alibabacloud_custom_wangjueju_cn']['description'] = t('The Alibaba Cloud Custom Provider API key has not been configured. <a href=":url">Configure it here</a>.', [
+        ':url' => Url::fromRoute('ai_provider_alibabacloud_custom_wangjueju_cn.settings_form')->toString(),
+      ]);
+    }
+    else {
+      // Check if Key module is enabled and key exists.
+      $key_repository = \Drupal::service('key.repository');
+      $key = $key_repository->getKey($key_id);
+
+      if (!$key) {
+        $requirements['ai_provider_alibabacloud_custom_wangjueju_cn']['severity'] = REQUIREMENT_ERROR;
+        $requirements['ai_provider_alibabacloud_custom_wangjueju_cn']['value'] = t('Invalid key');
+        $requirements['ai_provider_alibabacloud_custom_wangjueju_cn']['description'] = t('The configured API key entity does not exist.');
+      }
+      elseif (empty($key->getKeyValue())) {
+        $requirements['ai_provider_alibabacloud_custom_wangjueju_cn']['severity'] = REQUIREMENT_ERROR;
+        $requirements['ai_provider_alibabacloud_custom_wangjueju_cn']['value'] = t('Empty key');
+        $requirements['ai_provider_alibabacloud_custom_wangjueju_cn']['description'] = t('The configured API key entity has no value.');
+      }
+    }
+  }
+
+  return $requirements;
+}
+
+/**
+ * Implements hook_install().
+ */
+function ai_provider_alibabacloud_custom_wangjueju_cn_install() {
+  // Set default models on installation.
+  $ai_provider = \Drupal::service('ai.provider');
+
+  $default_models = [
+    'chat' => 'qwen-plus',
+    'chat_with_tools' => 'qwen-max',
+    'chat_with_structured_response' => 'qwen-max',
+    'embeddings' => 'text-embedding-v3',
+  ];
+
+  foreach ($default_models as $type => $model) {
+    $ai_provider->defaultIfNone($type, 'alibabacloud_custom_wangjueju_cn', $model);
+  }
+}

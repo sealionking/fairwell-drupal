@@ -1,0 +1,5 @@
+ai_provider_alibabacloud_custom_wangjueju_cn.settings_menu:
+  title: "Alibaba Cloud Custom Provider"
+  description: "Configure Alibaba Cloud Custom AI Provider"
+  route_name: ai_provider_alibabacloud_custom_wangjueju_cn.settings_form
+  parent: ai.admin_providers

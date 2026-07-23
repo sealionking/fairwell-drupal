@@ -1,0 +1,28 @@
+{
+  "name": "drupal/divopal-ai-gateway",
+  "type": "drupal-module",
+  "description": "Proxies AI provider requests to Cloudflare AI Gateway",
+  "keywords": [
+    "drupal",
+    "ai",
+    "gateway",
+    "cloudflare",
+    "openai",
+    "anthropic",
+    "gemini"
+  ],
+  "license": "MIT",
+  "authors": [
+    {
+      "name": "Jueju Wang (DiVo Gen2AI)",
+      "role": "Developer"
+    }
+  ],
+  "require": {
+    "php": ">=8.1",
+    "drupal/core": "^10 || ^11",
+    "drupal/ai": "^1.0 || ^2.0"
+  },
+  "minimum-stability": "dev",
+  "prefer-stable": true
+}

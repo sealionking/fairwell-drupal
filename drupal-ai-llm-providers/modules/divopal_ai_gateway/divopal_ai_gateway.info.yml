@@ -1,0 +1,7 @@
+name: Divopal AI Gateway
+type: module
+description: 'Proxies AI provider requests to Cloudflare AI Gateway.'
+package: Divopal
+core_version_requirement: ^10 || ^11
+dependencies:
+  - ai:ai

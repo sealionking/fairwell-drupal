@@ -1,0 +1,11 @@
+services:
+  tts_backend.service:
+    class: Drupal\tts_backend\Service\TtsBackendService
+    arguments:
+      - '@config.factory'
+      - '@file_system'
+      - '@logger.factory'
+      - '@cache.default'
+      - '@ai.provider'
+      - '@file_url_generator'
+      - '@module_handler'

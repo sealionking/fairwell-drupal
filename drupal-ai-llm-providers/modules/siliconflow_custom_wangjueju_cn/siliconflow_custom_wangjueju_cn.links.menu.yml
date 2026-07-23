@@ -1,0 +1,5 @@
+siliconflow_custom_wangjueju_cn.settings_menu:
+  title: "SiliconFlow Custom"
+  description: "Setup SiliconFlow Custom Provider"
+  route_name: siliconflow_custom_wangjueju_cn.config_form
+  parent: ai.admin_providers
