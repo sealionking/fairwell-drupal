@@ -1,8 +1,8 @@
-# Fairwell, Drupal and PHP
+# Farewell, Drupal and PHP
 
 两个年代的盘桓，一个时代的终结
 
-当我敲下"Fairwell, Drupal and PHP"这四个字的时候，没有人知道我到底有多悲伤。我想，也许就是悲伤逆流成河吧。
+当我敲下"Farewell, Drupal and PHP"这四个字的时候，没有人知道我到底有多悲伤。我想，也许就是悲伤逆流成河吧。
 
 ---
 

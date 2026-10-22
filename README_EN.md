@@ -1,8 +1,8 @@
-# Fairwell, Drupal and PHP
+# Farewell, Drupal and PHP
 
 Two Decades of Entanglement, One Era's End
 
-When I type the words "Fairwell, Drupal and PHP," no one knows how deeply sad I really am. I suppose it's the kind of sorrow that flows upstream like a river.
+When I type the words "Farewell, Drupal and PHP," no one knows how deeply sad I really am. I suppose it's the kind of sorrow that flows upstream like a river.
 
 ---
 
